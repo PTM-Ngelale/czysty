@@ -218,7 +218,7 @@ export default function Footer() {
 
           {/* Powered By Nanotek */}
           <a
-            href="https://nanotekai.vercel.app/"
+            href="https://nanotekai.com/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-[9px] font-body text-[11px] uppercase tracking-[0.14em] text-[#8a908a] opacity-[0.68] hover:opacity-100 transition-opacity duration-[120ms] ease-in-out"
