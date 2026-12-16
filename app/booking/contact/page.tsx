@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useBooking } from '@/lib/booking-store';
 import { useFooter } from '@/lib/footer-context';
 import { StepHeader, FieldLabel } from '@/components/BookingStepHeader';
-import { Check } from 'lucide-react';
 
 function isValidEmail(e: string) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e); }
 function isValidPhone(p: string) { return /^(\+?234|0)[789]\d{9}$/.test(p.replace(/\s/g, '')); }
@@ -17,6 +16,8 @@ export default function ContactPage() {
 
   const saved = booking.contact;
   const [forSomeoneElse, setForSomeoneElse] = useState(saved?.bookingForSomeoneElse ?? false);
+  // The knob's squash plays only after a flip, not when the page loads.
+  const [flipped, setFlipped] = useState(false);
   const [firstName, setFirstName]           = useState(saved?.firstName ?? '');
   const [lastName,  setLastName]            = useState(saved?.lastName  ?? '');
   const [phone,     setPhone]               = useState(saved?.phone     ?? '');
@@ -56,19 +57,16 @@ export default function ContactPage() {
 
       {/* Booking for someone else */}
       <button
-        onClick={() => setForSomeoneElse(v => !v)}
+        role="switch"
+        aria-checked={forSomeoneElse}
+        onClick={() => { setForSomeoneElse(v => !v); setFlipped(true); }}
         className="flex items-center gap-3 mb-7 w-full rounded-2xl border-2 px-5 py-4 text-left transition-all duration-200"
         style={{
           borderColor: forSomeoneElse ? '#085d33' : '#e9ecef',
           background:  forSomeoneElse ? '#f0faf3' : 'white',
         }}
       >
-        <div
-          className="w-5 h-5 rounded border-2 flex items-center justify-center shrink-0 transition-colors"
-          style={{ borderColor: forSomeoneElse ? '#085d33' : '#d1d5db', background: forSomeoneElse ? '#085d33' : 'transparent' }}
-        >
-          {forSomeoneElse && <Check size={10} stroke="#f4fbf5" strokeWidth={2.5} />}
-        </div>
+        <span className="czy-switch" data-touched={flipped || undefined} aria-hidden="true" />
         <span className="font-body text-czysty-black text-sm">
           I&apos;m booking for someone else
         </span>

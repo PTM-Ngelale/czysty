@@ -326,3 +326,164 @@ a, button { cursor: pointer; }
 .pulse-green {
   animation: pulse-green 3s ease-in-out infinite;
 }
+
+/* ── High-craft transitions ── */
+
+/* Option cards (plan type, months to pay): the green highlight glides between
+   cards (see useGlidePill). Each card keeps a white backing underneath the pill,
+   and its text colour follows the pill in. */
+.glide {
+  position: relative;
+  isolation: isolate;
+}
+.glide-pill {
+  position: absolute;
+  z-index: -1;
+  border-radius: 1rem;
+  background: #085d33;
+  box-shadow: 0 2px 12px rgba(8, 93, 51, 0.15);
+  pointer-events: none;
+  opacity: 0;
+}
+.glide-cards[data-glide] > button {
+  position: relative;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.glide-cards[data-glide] > button::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  z-index: -2;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.glide-cards > button * {
+  transition: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease;
+}
+
+/* Toggle squash: the knob stretches as it slides, then lands round. */
+.czy-switch {
+  position: relative;
+  flex: none;
+  width: 2.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: #d1d5db;
+  transition: background-color 0.25s;
+}
+.czy-switch::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(2, 40, 17, 0.3);
+  transition: translate 0.4s cubic-bezier(0.45, 0, 0.2, 1.25);
+}
+[aria-checked="true"] > .czy-switch {
+  background: #085d33;
+}
+[aria-checked="true"] > .czy-switch::before {
+  translate: 1rem 0;
+}
+.czy-switch[data-touched]::before {
+  animation: czy-squash-off 0.42s ease-out;
+}
+[aria-checked="true"] > .czy-switch[data-touched]::before {
+  animation-name: czy-squash-on;
+}
+@keyframes czy-squash-on {
+  45% { scale: 1.45 0.86; }
+  80% { scale: 0.94 1.04; }
+}
+@keyframes czy-squash-off {
+  45% { scale: 1.45 0.86; }
+  80% { scale: 0.94 1.04; }
+}
+
+/* Button to progress: the button becomes its own bar while it works, then turns back. */
+.morph-bar {
+  position: relative;
+  overflow: hidden;
+  transition: height 0.45s cubic-bezier(0.6, 0, 0.2, 1), padding 0.45s cubic-bezier(0.6, 0, 0.2, 1),
+    background-color 0.3s;
+}
+.morph-bar[data-busy] {
+  height: 6px;
+  padding: 0;
+  background: rgba(8, 93, 51, 0.15) !important;
+  cursor: progress;
+}
+.morph-bar:not([data-busy]) {
+  min-height: 3.25rem;
+}
+.morph-bar__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: #085d33;
+}
+.morph-bar__label {
+  position: relative;
+  transition: opacity 0.2s;
+}
+.morph-bar[data-busy] .morph-bar__label {
+  opacity: 0;
+}
+
+/* Magnetic hero button (see MagneticLink): quick while following, springy coming back. */
+.magnetic-zone {
+  display: flex;
+  margin: -24px;
+  padding: 24px;
+}
+.magnetic-zone > .magnetic {
+  flex: 1;
+}
+.magnetic {
+  transition: transform 0.15s ease-out, background 0.25s;
+}
+.magnetic__label {
+  display: inline-block;
+  transition: transform 0.15s ease-out;
+}
+.magnetic[data-rest],
+.magnetic[data-rest] .magnetic__label {
+  transition: transform 0.6s cubic-bezier(0.3, 1.7, 0.5, 1), background 0.25s;
+}
+
+/* Phone menu: grows out of the hamburger (top right) instead of unrolling from nowhere. */
+.nav-pop {
+  opacity: 0;
+  transform: scale(0.9);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 120ms ease-in, transform 120ms ease-in, visibility 0s 120ms;
+}
+.nav-pop.is-open {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 200ms ease-out, transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.12), visibility 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glide-pill,
+  .glide-cards > button *,
+  .czy-switch,
+  .czy-switch::before,
+  .morph-bar,
+  .morph-bar__label,
+  .magnetic,
+  .magnetic__label,
+  .nav-pop {
+    transition: none !important;
+    animation: none !important;
+  }
+}

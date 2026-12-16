@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, ChevronDown } from "lucide-react";
+import { MagneticLink } from '@/components/motion/MagneticLink';
 
 const stats = [
   { v: "2,000+", l: "Loads Completed" },
@@ -93,12 +94,12 @@ export default function Hero() {
             come to you.
           </p>
           <div className="flex flex-col sm:flex-row gap-3">
-            <a
+            <MagneticLink
               href="/booking"
               className="czysty-btn czysty-btn-primary px-7 py-3.5 text-[13px] whitespace-nowrap text-center"
             >
               Book a Service
-            </a>
+            </MagneticLink>
             <a
               href="#services"
               className="czysty-btn czysty-btn-outline px-7 py-3 text-[13px] whitespace-nowrap text-center flex items-center justify-center gap-1.5"

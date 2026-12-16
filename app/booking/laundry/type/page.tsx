@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useGlidePill } from '@/components/motion/useGlidePill';
 import { useRouter } from 'next/navigation';
 import { useBooking } from '@/lib/booking-store';
 import { useFooter } from '@/lib/footer-context';
@@ -13,6 +14,7 @@ export default function LaundryTypePage() {
   const { setOverride } = useFooter();
 
   const [selected, setSelected] = useState<string | null>(booking.laundryType);
+  const { box, pill } = useGlidePill<HTMLDivElement>(selected);
 
   useEffect(() => {
     if (booking.bookingType !== 'gift') {
@@ -38,12 +40,14 @@ export default function LaundryTypePage() {
         </p>
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div ref={box} className="glide glide-cards flex flex-col gap-3">
+        <span ref={pill} className="glide-pill" aria-hidden="true" />
         {LAUNDRY_OPTIONS.map(opt => {
           const active = selected === opt.id;
           return (
             <button
               key={opt.id}
+              aria-pressed={active}
               onClick={() => setSelected(opt.id)}
               className="w-full text-left rounded-2xl border-2 px-5 py-5 flex items-center gap-4 transition-all duration-200 active:scale-[0.99]"
               style={{
