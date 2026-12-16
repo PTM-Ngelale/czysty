@@ -76,6 +76,8 @@ export default function Navbar() {
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
           className="md:hidden flex flex-col justify-center gap-[5px] w-8 h-8 p-1"
         >
           <span
@@ -92,7 +94,8 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-400 ${menuOpen ? "max-h-96" : "max-h-0"}`}
+        id="mobile-menu"
+        className={`nav-pop md:hidden absolute inset-x-0 top-full origin-top-right ${menuOpen ? "is-open" : ""}`}
       >
         <div className="bg-white border-t border-czysty-green/10 px-6 py-6 flex flex-col gap-5">
           {navLinks.map((link) => (

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useFakeProgress } from '@/components/motion/useFakeProgress'
 import { MapPin, Phone, Mail, Clock, MessageCircle, Check, ArrowRight } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -22,6 +23,7 @@ export default function Contact() {
     name: '', phone: '', email: '', message: '',
   })
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const sendFill = useFakeProgress(status === 'sending', 2500)
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((p) => ({ ...p, [e.target.name]: e.target.value }))
@@ -127,10 +129,14 @@ export default function Contact() {
               </div>
 
               <div className="pt-2">
-                <button type="submit" disabled={status === 'sending'}
-                  className="czysty-btn czysty-btn-primary w-full py-4 text-sm disabled:opacity-50 flex items-center justify-center gap-2">
-                  {status === 'sending' ? 'Sending…' : <><span>Send Message</span><ArrowRight size={14} /></>}
+                <button type="submit" disabled={status === 'sending'} data-busy={status === 'sending' || undefined}
+                  className="morph-bar czysty-btn czysty-btn-primary w-full py-4 text-sm flex items-center justify-center gap-2">
+                  <span ref={sendFill} className="morph-bar__fill" aria-hidden="true" />
+                  <span className="morph-bar__label flex items-center gap-2"><span>Send Message</span><ArrowRight size={14} /></span>
                 </button>
+                <p aria-live="polite" className="font-body text-czysty-muted text-[12px] text-center mt-3 empty:hidden">
+                  {status === 'sending' ? 'Sending your message…' : ''}
+                </p>
               </div>
 
               {status === 'sent' && (

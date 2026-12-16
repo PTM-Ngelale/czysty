@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useGlidePill } from "@/components/motion/useGlidePill";
+import { useFakeProgress } from "@/components/motion/useFakeProgress";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
 import {
@@ -148,6 +150,8 @@ export default function CheckoutPage() {
     "idle" | "processing" | "success" | "error"
   >("idle");
   const paidRef = useRef(false);
+  const { box, pill } = useGlidePill<HTMLDivElement>(prepayMonths);
+  const payFill = useFakeProgress(status === "processing", 3000);
 
   useEffect(() => {
     dispatch({
@@ -310,12 +314,14 @@ export default function CheckoutPage() {
           Pay upfront for repeat bookings and lock in this month&apos;s rate.
         </p>
 
-        <div className="flex flex-col gap-2">
+        <div ref={box} className="glide glide-cards flex flex-col gap-2">
+          <span ref={pill} className="glide-pill" aria-hidden="true" />
           {PREPAY_OPTIONS.map((opt) => {
             const active = prepayMonths === opt.months;
             return (
               <button
                 key={opt.months}
+                aria-pressed={active}
                 onClick={() => setPrepayMonths(opt.months)}
                 className="w-full text-left rounded-2xl border-2 px-5 py-4 flex items-center gap-4 transition-all duration-200 active:scale-[0.99]"
                 style={{
@@ -417,17 +423,15 @@ export default function CheckoutPage() {
       <button
         onClick={handlePay}
         disabled={status === "processing"}
-        className="w-full h-14 rounded-full font-display font-bold text-sm uppercase tracking-widest text-czysty-cream transition-all disabled:opacity-70 bg-czysty-green"
+        data-busy={status === "processing" || undefined}
+        className="morph-bar w-full h-14 rounded-full font-display font-bold text-sm uppercase tracking-widest text-czysty-cream bg-czysty-green"
       >
-        {status === "processing" ? (
-          <span className="flex items-center justify-center gap-2">
-            <span className="w-4 h-4 rounded-full border-2 border-czysty-cream/40 border-t-czysty-cream animate-spin" />
-            Processing…
-          </span>
-        ) : (
-          `Pay ${formatNaira(totalPayable)} securely`
-        )}
+        <span ref={payFill} className="morph-bar__fill" aria-hidden="true" />
+        <span className="morph-bar__label">Pay {formatNaira(totalPayable)} securely</span>
       </button>
+      <p aria-live="polite" className="font-body text-czysty-muted text-[12px] text-center mt-3 empty:hidden">
+        {status === "processing" ? "Opening secure payment…" : ""}
+      </p>
 
       {status === "error" && (
         <p className="font-body text-red-600 text-sm text-center mt-4">
