@@ -1,153 +1,61 @@
-"use client";
+import { MapPin } from "lucide-react";
+import { MagneticLink } from "@/components/motion/MagneticLink";
+import { CLEANING_QUOTE_WHATSAPP_URL, LAUNDRY_OPTIONS, formatNaira } from "@/lib/booking-catalog";
 
-import { Check, ChevronDown } from "lucide-react";
-import { MagneticLink } from '@/components/motion/MagneticLink';
-
-const stats = [
-  { v: "2,000+", l: "Loads Completed" },
-  { v: "4.9★", l: "Customer Rating" },
-  { v: "Wed & Sat", l: "Delivery Days" },
-];
+const fromPrice = formatNaira(Math.min(...LAUNDRY_OPTIONS.map((plan) => plan.price)));
 
 export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex flex-col overflow-hidden bg-czysty-black"
+      className="grid bg-czysty-grey pt-[72px] lg:min-h-[min(820px,100svh)] lg:grid-cols-2"
     >
-      {/* Background video */}
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover"
-        style={{ zIndex: 0 }}
-      >
-        <source src="/images/bg-video.mp4" type="video/mp4" />
-      </video>
-
-      {/* Dark overlay — lets video show through while keeping text readable */}
-      <div
-        className="absolute inset-0"
-        style={{ background: "rgba(2, 40, 17,0.55)", zIndex: 1 }}
-      />
-
-      {/* Background layers */}
-      <div
-        className="absolute inset-0 line-grid opacity-40"
-        style={{ zIndex: 2 }}
-      />
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ zIndex: 2 }}
-      >
-        <div
-          className="absolute top-0 right-0 w-[700px] h-[700px] rounded-full"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(8, 93, 51,0.13) 0%, transparent 65%)",
-          }}
-        />
-        <div
-          className="absolute bottom-0 left-0 w-[500px] h-[500px] rounded-full"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(201, 237, 209,0.09) 0%, transparent 65%)",
-          }}
-        />
-      </div>
-
-      {/* Left mint accent bar */}
-      <div
-        className="absolute left-0 top-0 bottom-0 w-1 bg-czysty-light hidden lg:block"
-        style={{ zIndex: 3 }}
-      />
-
-      {/* Main content */}
-      <div className="relative z-10 flex-1 flex flex-col justify-center max-w-7xl w-full mx-auto px-6 lg:px-16 pt-20 lg:pt-24 pb-8 lg:pb-10">
-        {/* Tag line */}
-        <div className="flex items-center gap-4 mb-6 hero-a">
-          <div className="h-px w-10 bg-czysty-light flex-shrink-0" />
-          <span className="font-body text-[11px] text-czysty-light tracking-[0.28em] uppercase font-semibold">
-            Czysty Cleaners Int&apos;l Ltd
-          </span>
-        </div>
-
-        {/* Heading */}
+      {/* Text lines up with the 7xl container; the video runs to the edge of the screen. */}
+      <div className="flex w-full flex-col justify-center px-6 py-12 lg:ml-auto lg:max-w-[640px] lg:px-10 lg:py-16">
         <h1
-          className="display-heading"
-          style={{
-            fontSize: "clamp(1.75rem, 9vw, 8rem)",
-            lineHeight: "0.96",
-          }}
+          className="display-heading hero-a text-[clamp(2rem,10vw,4.5rem)] lg:text-[clamp(2.75rem,4.5vw,4.1rem)]"
+          style={{ lineHeight: 0.98 }}
         >
-          <span className="block text-czysty-cream hero-b">LAUNDRY?</span>
-          <span className="block text-czysty-light hero-c">CLEANING?</span>
-          <span className="block text-czysty-cream hero-d">EASY.</span>
+          We do your laundry <span className="text-czysty-light">every month.</span>
         </h1>
-
-        {/* Description + CTAs */}
-        <div className="mt-8 lg:mt-12 hero-e max-w-xl">
-          <p className="font-body text-czysty-cream/50 text-[14px] leading-relaxed mb-6">
-            Laundry, dry cleaning, home and office cleans — we handle it all and
-            come to you.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <MagneticLink
-              href="/booking"
-              className="czysty-btn czysty-btn-primary px-7 py-3.5 text-[13px] whitespace-nowrap text-center"
-            >
-              Book a Service
-            </MagneticLink>
-            <a
-              href="#services"
-              className="czysty-btn czysty-btn-outline px-7 py-3 text-[13px] whitespace-nowrap text-center flex items-center justify-center gap-1.5"
-            >
-              See Our Services <ChevronDown size={14} />
-            </a>
-          </div>
+        <p className="font-body text-czysty-cream/90 text-[17px] leading-relaxed mt-6 mb-8 max-w-[440px] hero-b">
+          Plans from <strong className="text-white">{fromPrice} a month</strong>. Drop off your
+          clothes and get them back clean and folded in 6 to 7 days.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-3 hero-c">
+          <MagneticLink
+            href="/booking"
+            className="czysty-btn czysty-btn-light rounded-full whitespace-nowrap text-center"
+          >
+            Start a laundry plan
+          </MagneticLink>
+          <a
+            href={CLEANING_QUOTE_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="czysty-btn czysty-btn-outline rounded-full whitespace-nowrap text-center"
+          >
+            Get a cleaning quote
+          </a>
         </div>
-
-        {/* Stat strip */}
-        <div className="flex gap-5 sm:gap-10 mt-10 hero-e">
-          {stats.map((s) => (
-            <div
-              key={s.l}
-              className="flex-1 max-w-[140px] border-t border-czysty-green/20 pt-3"
-            >
-              <p className="font-display font-extrabold text-czysty-light text-lg tabular-nums">
-                {s.v}
-              </p>
-              <p className="font-body text-czysty-cream/35 text-[10px] uppercase tracking-widest leading-tight mt-0.5">
-                {s.l}
-              </p>
-            </div>
-          ))}
-        </div>
+        <p className="font-body text-czysty-cream/90 text-[15px] flex items-center gap-2 mt-8 hero-d">
+          <MapPin size={18} className="text-czysty-light shrink-0" aria-hidden="true" />
+          D-Line, Eliozu and Ozuoba, Port Harcourt
+        </p>
       </div>
 
-      {/* Bottom trust strip */}
-      <div className="relative z-10 border-t border-czysty-green/10 bg-czysty-grey/40">
-        <div className="max-w-7xl mx-auto px-6 lg:px-16 py-3">
-          <div className="flex flex-wrap gap-x-6 gap-y-1.5">
-            {[
-              "First Pickup Free",
-              "Eco-Friendly Products",
-              "Home & Office Cleans",
-              "Door-to-Door Delivery",
-              "WhatsApp Booking",
-            ].map((t) => (
-              <span
-                key={t}
-                className="flex items-center gap-1 font-body text-[11px] text-czysty-cream/35 tracking-wide"
-              >
-                <Check size={10} className="text-czysty-green/60 shrink-0" />
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
+      <div className="relative h-[420px] sm:h-[560px] lg:h-auto overflow-hidden">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          poster="/images/hero-poster.webp"
+          aria-label="Czysty staff ironing, washing sneakers and cleaning a home"
+          className="absolute inset-0 w-full h-full object-cover"
+        >
+          <source src="/images/hero-video.mp4" type="video/mp4" />
+        </video>
       </div>
     </section>
   );

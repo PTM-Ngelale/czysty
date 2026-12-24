@@ -14,11 +14,6 @@ function featureIcon(feature: string, i: number): LucideIcon {
   return FEATURE_ICONS[i % FEATURE_ICONS.length]
 }
 
-const PLAN_FOOTERS: Record<string, string> = {
-  wash: 'Simple. Affordable. Reliable.',
-  'wash-iron': 'More Care. More Convenience.',
-}
-
 const terms: { Icon: LucideIcon; text: string; strong?: string }[] = [
   { Icon: FileText, text: 'Registrations must be made before drop off.' },
   { Icon: Clock, text: 'Each batch takes between 6–7 days to be prepared.' },
@@ -47,22 +42,13 @@ export default function Pricing() {
         style={{ background: 'radial-gradient(circle, rgba(201, 237, 209,0.10) 0%, transparent 65%)' }}
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-14">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
         {/* Header */}
         <div className="reveal mb-10 lg:mb-14">
-          <p className="font-body text-czysty-light/80 text-[11px] uppercase tracking-[0.3em] mb-3">
-            Convenient. Affordable. Reliable.
-          </p>
           <h2 className="display-heading" style={{ fontSize: 'clamp(1.6rem, 6vw, 4.5rem)' }}>
-            <span className="text-white">LAUNDRY</span>
-            <br />
-            <span className="text-czysty-light">SUBSCRIPTION</span>
+            <span className="text-white">Pick your </span>
+            <span className="text-czysty-light">laundry plan</span>
           </h2>
-          <div className="flex flex-wrap gap-x-5 gap-y-1 mt-5">
-            {['Wash', 'Dry', 'Iron', 'Fold'].map((w) => (
-              <span key={w} className="font-body text-white/80 text-[12px] uppercase tracking-[0.2em]">{w}</span>
-            ))}
-          </div>
         </div>
 
         {/* Plans */}
@@ -75,10 +61,10 @@ export default function Pricing() {
               <p className="font-display font-bold text-czysty-black uppercase text-[15px] mt-1">{plan.tagline}</p>
 
               <div className="rounded-2xl bg-czysty-green text-center py-4 my-6">
-                <p className="font-display font-extrabold text-white leading-none" style={{ fontSize: 'clamp(2rem, 5vw, 2.8rem)' }}>
+                <p className="font-body font-extrabold text-white leading-none" style={{ fontSize: 'clamp(2rem, 5vw, 2.8rem)' }}>
                   {formatNaira(plan.price)}
                 </p>
-                <p className="font-body text-white/85 text-[11px] uppercase tracking-[0.3em] mt-1.5">per month</p>
+                <p className="font-body text-white text-[15px] mt-1.5">per month</p>
               </div>
 
               <ul className="divide-y divide-czysty-green/10 flex-1">
@@ -87,21 +73,17 @@ export default function Pricing() {
                   return (
                     <li key={f} className="flex items-center gap-4 py-3">
                       <Icon size={20} className="text-czysty-black shrink-0" />
-                      <span className="font-body text-czysty-black text-[14px]">{f}</span>
+                      <span className="font-body text-czysty-black text-[16px]">{f}</span>
                     </li>
                   )
                 })}
               </ul>
 
-              <div className="rounded-full bg-czysty-light text-center py-2.5 mt-5 mb-4">
-                <span className="font-body italic text-czysty-black text-[14px]">{PLAN_FOOTERS[plan.id]}</span>
-              </div>
-
               <a
                 href="/booking"
-                className="czysty-btn czysty-btn-primary rounded-full text-center"
+                className="czysty-btn czysty-btn-primary rounded-full text-center mt-6"
               >
-                Subscribe Now
+                Start the {plan.planName}
               </a>
             </div>
           ))}
@@ -109,12 +91,12 @@ export default function Pricing() {
 
         {/* Terms & conditions */}
         <div className="reveal bg-white rounded-3xl p-6 sm:p-8 mb-6">
-          <p className="font-display font-extrabold text-czysty-black uppercase text-lg mb-5">Terms &amp; Conditions</p>
+          <p className="font-display font-extrabold text-czysty-black uppercase text-lg mb-5">Good to know</p>
           <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-4">
             {terms.map(({ Icon, text, strong }) => (
               <li key={text} className="flex items-start gap-3">
                 <Icon size={20} className="text-czysty-black shrink-0 mt-0.5" />
-                <p className="font-body text-czysty-black/80 text-[13px] leading-relaxed">
+                <p className="font-body text-czysty-black/85 text-[15px] leading-relaxed">
                   {strong && <strong className="text-czysty-black block">{strong}</strong>}
                   {text}
                 </p>
@@ -126,12 +108,12 @@ export default function Pricing() {
         {/* Dry cleaning + cleaning quote */}
         <div className="reveal grid lg:grid-cols-[1.4fr_1fr] gap-4 sm:gap-6">
           <div className="bg-white rounded-3xl p-6 sm:p-8">
-            <p className="font-display font-extrabold text-czysty-black uppercase text-lg mb-4">Dry Cleaning — Per Item</p>
+            <p className="font-display font-extrabold text-czysty-black uppercase text-lg mb-4">Dry cleaning, per item</p>
             <div className="divide-y divide-czysty-green/10">
               {dryClean.map((row) => (
                 <div key={row.item} className="flex items-center justify-between py-3">
-                  <span className="font-body text-czysty-black/75 text-[14px]">{row.item}</span>
-                  <span className="font-display font-bold text-czysty-green text-lg ml-4">{row.price}</span>
+                  <span className="font-body text-czysty-black text-[16px]">{row.item}</span>
+                  <span className="font-body font-bold text-czysty-green text-lg ml-4">{row.price}</span>
                 </div>
               ))}
             </div>
@@ -139,12 +121,12 @@ export default function Pricing() {
 
           <div className="rounded-3xl bg-czysty-light p-6 sm:p-8 flex flex-col">
             <p className="font-display font-extrabold text-czysty-black uppercase text-lg mb-2">Home &amp; Office Cleaning</p>
-            <p className="font-body text-czysty-black/75 text-[14px] leading-relaxed mb-5 flex-1">
-              Every space is different, so we quote each job individually. Send us a message and we&apos;ll get back to you with a price.
+            <p className="font-body text-czysty-black text-[16px] leading-relaxed mb-5 flex-1">
+              Every space is different, so we price each job. Tell us about yours on WhatsApp.
             </p>
             <ul className="space-y-1.5 mb-6">
               {['Homes & apartments', 'Offices & shops', 'One-off or recurring'].map((t) => (
-                <li key={t} className="flex items-center gap-2 font-body text-czysty-black/80 text-[13px]">
+                <li key={t} className="flex items-center gap-2 font-body text-czysty-black text-[15px]">
                   <Check size={14} className="text-czysty-green" strokeWidth={2.5} />
                   {t}
                 </li>
@@ -156,12 +138,12 @@ export default function Pricing() {
               rel="noopener noreferrer"
               className="czysty-btn czysty-btn-primary rounded-full text-center"
             >
-              Get a Quote on WhatsApp →
+              Get a cleaning quote
             </a>
           </div>
         </div>
 
-        <p className="font-body text-white/50 text-[11px] text-center mt-8">
+        <p className="font-body text-white/80 text-[14px] text-center mt-8">
           All prices subject to change. Call or WhatsApp 0807 213 3343 · @czystycleaners
         </p>
       </div>

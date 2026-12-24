@@ -68,7 +68,7 @@ export default function BookingIntroPage() {
               style={{ boxShadow: '0 1px 4px rgba(0,0,0,0.07)' }}
             >
               <card.Icon size={30} className="mb-3 text-czysty-green" />
-              <p className="font-display font-extrabold text-czysty-black text-[15px] sm:text-base uppercase leading-tight mb-1.5 break-words">
+              <p className="font-display font-extrabold text-czysty-black text-[13px] sm:text-base uppercase leading-tight mb-1.5 break-words">
                 {card.title}
               </p>
               <p className="font-body text-czysty-muted text-[12px] leading-relaxed mb-4">

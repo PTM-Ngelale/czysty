@@ -4,6 +4,8 @@ import { useEffect } from 'react'
 
 export default function ScrollRevealProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
     const SELECTORS = '.reveal, .reveal-left, .reveal-right, .reveal-stagger'
     const elements = Array.from(document.querySelectorAll<HTMLElement>(SELECTORS))
 
@@ -31,7 +33,12 @@ export default function ScrollRevealProvider({ children }: { children: React.Rea
       }
     })
 
-    return () => observer.disconnect()
+    document.documentElement.classList.add('reveal-ready')
+
+    return () => {
+      observer.disconnect()
+      document.documentElement.classList.remove('reveal-ready')
+    }
   }, [])
 
   return <>{children}</>

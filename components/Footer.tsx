@@ -3,17 +3,16 @@
 import Image from "next/image";
 
 const navLinks = [
-  { href: "#services", label: "Services" },
-  { href: "#how-it-works", label: "How It Works" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#pricing", label: "Plans" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/#gallery", label: "Photos" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 const socials = [
   {
     label: "Instagram",
-    href: "https://instagram.com/",
+    href: "https://www.instagram.com/czystycleaners/",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -31,7 +30,7 @@ const socials = [
   },
   {
     label: "TikTok",
-    href: "https://tiktok.com/",
+    href: "https://www.tiktok.com/@czystycleaners",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -73,42 +72,8 @@ const socials = [
 export default function Footer() {
   return (
     <footer className="relative">
-      {/* Red left accent */}
-      <div className="absolute left-0 top-0 h-full w-px bg-czysty-green/20" />
-
-      {/* Top strip */}
-      <div className="border-b border-czysty-green/8 py-4">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-14">
-          {/* Marquee */}
-          <div className="overflow-hidden">
-            <div className="flex animate-marquee whitespace-nowrap">
-              {Array.from({ length: 2 }).map((_, i) => (
-                <span
-                  key={i}
-                  className="flex items-center gap-8 font-body text-[11px] text-czysty-muted/40 uppercase tracking-[0.2em] pr-8"
-                >
-                  {[
-                    "Wash & Fold",
-                    "Dry Cleaning",
-                    "Home Cleaning",
-                    "Office Cleaning",
-                    "Ironing",
-                    "WhatsApp Booking",
-                  ].map((item) => (
-                    <span key={item} className="flex items-center gap-8">
-                      <span className="w-1 h-1 rounded-full bg-czysty-green/40 inline-block" />
-                      {item}
-                    </span>
-                  ))}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
       {/* Main content */}
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 py-10 sm:py-16">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10 py-10 sm:py-16">
         <div className="grid md:grid-cols-[2fr_1fr_1fr] gap-8 sm:gap-12">
           {/* Brand */}
           <div>
@@ -121,9 +86,9 @@ export default function Footer() {
               />
             </div>
 
-            <p className="font-body text-czysty-muted text-[13px] leading-relaxed max-w-xs mb-8">
-              Professional cleaning services for homes and businesses — laundry,
-              dry cleaning, and space cleans. Done right, every time.
+            <p className="font-body text-czysty-black text-[15px] leading-relaxed max-w-xs mb-8">
+              Laundry plans, dry cleaning, and home and office cleaning in Port
+              Harcourt.
             </p>
 
             {/* Socials */}
@@ -135,7 +100,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={s.label}
-                  className="w-8 h-8 border border-czysty-green/20 flex items-center justify-center text-czysty-muted hover:text-czysty-green hover:border-czysty-green/60 transition-all duration-200"
+                  className="w-11 h-11 rounded-full border border-czysty-green/20 flex items-center justify-center text-czysty-muted hover:text-czysty-green hover:border-czysty-green/60 transition-all duration-200"
                 >
                   {s.icon}
                 </a>
@@ -145,8 +110,8 @@ export default function Footer() {
 
           {/* Quick links */}
           <div>
-            <h4 className="font-display font-bold text-czysty-cream uppercase text-[11px] tracking-widest mb-5">
-              Navigation
+            <h4 className="font-display font-bold text-czysty-black text-[16px] mb-4">
+              Pages
             </h4>
 
             <ul className="space-y-3">
@@ -154,7 +119,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="font-body text-czysty-muted text-[13px] hover:text-czysty-light transition-colors duration-200"
+                    className="font-body text-czysty-black text-[15px] hover:text-czysty-green transition-colors duration-200"
                   >
                     {link.label}
                   </a>
@@ -165,54 +130,47 @@ export default function Footer() {
 
           {/* Contact info */}
           <div>
-            <h4 className="font-display font-bold text-czysty-cream uppercase text-[11px] tracking-widest mb-5">
+            <h4 className="font-display font-bold text-czysty-black text-[16px] mb-4">
               Contact
             </h4>
 
             <ul className="space-y-3">
               <li>
-                <p className="font-body text-[10px] text-czysty-muted/50 uppercase tracking-widest mb-0.5">
+                <p className="font-body text-[14px] text-czysty-muted mb-0.5">
                   Hours
                 </p>
-                <p className="font-body text-czysty-muted text-[13px]">
-                  Mon – Sat · 8am – 6pm
+                <p className="font-body text-czysty-black text-[15px]">
+                  Monday to Saturday, 8am to 6pm
                 </p>
               </li>
 
               <li>
-                <p className="font-body text-[10px] text-czysty-muted/50 uppercase tracking-widest mb-0.5">
+                <p className="font-body text-[14px] text-czysty-muted mb-0.5">
                   Email
                 </p>
-                <p className="font-body text-czysty-muted text-[13px]">
+                <p className="font-body text-czysty-black text-[15px]">
                   info.czysty@gmail.com
                 </p>
               </li>
 
               <li>
-                <p className="font-body text-[10px] text-czysty-muted/50 uppercase tracking-widest mb-0.5">
+                <p className="font-body text-[14px] text-czysty-muted mb-0.5">
                   WhatsApp
                 </p>
-                <p className="font-body text-czysty-muted text-[13px]">
-                  +234 807 213 3343
+                <p className="font-body text-czysty-black text-[15px]">
+                  0807 213 3343
                 </p>
               </li>
             </ul>
-
-            {/* Book Now */}
-            <a
-              href="#contact"
-              className="czysty-btn czysty-btn-primary mt-6 text-[11px] px-5 py-3 w-full justify-center"
-            >
-              Book Now
-            </a>
           </div>
         </div>
 
         {/* Bottom bar */}
         <div className="border-t border-czysty-green/8 mt-10 sm:mt-12 pt-5 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-5">
           {/* Copyright */}
-          <p className="font-body text-czysty-muted/40 text-[11px] text-center sm:text-left">
-            © {new Date().getFullYear()} Czysty Cleaners Int&apos;l Ltd. All
+          <p className="font-body text-czysty-muted text-[13px] text-center sm:text-left">
+            © {new Date().getFullYear()}{" "}
+            Czysty Cleaners Int&apos;l Ltd. All
             rights reserved.
           </p>
 
