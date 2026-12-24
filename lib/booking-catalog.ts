@@ -125,7 +125,7 @@ export const LAUNDRY_TERMS = [
   "Each batch takes between 6–7 days to be prepared.",
   `Duvets come at an extra cost of ₦3,500 per unit.`,
   "Delivery by the company goes out on Wednesdays and Saturdays only.",
-  "Only your first pick up is free.",
+  "Only your first pick up is free, on the Corporate Plan.",
   "No clothing insurance against damage — Czysty is not liable for any wear, tear, shrinkage or damage during the laundry process.",
 ];
 
@@ -165,6 +165,7 @@ export const PH_LOCATIONS = [
   "Borikiri",
   "D-Line",
   "NTA Road",
+  "Ozuoba",
   "Stadium Road",
   "Rumueme",
   "Rumuibekwe",
@@ -172,6 +173,14 @@ export const PH_LOCATIONS = [
 
 // Kept for backward compat — all PH locations are free
 export const TRANSPORT_ZONES: Record<string, number> = {};
+
+// ─── Gate access ──────────────────────────────────────────────────────────────
+
+export const ACCESS_LABELS = {
+  none: "No gate, or it's open",
+  access_code: "Yes, I'll send you the code",
+  call_gate: "Yes, call me at the gate",
+} as const;
 
 // ─── Schedule options ─────────────────────────────────────────────────────────
 

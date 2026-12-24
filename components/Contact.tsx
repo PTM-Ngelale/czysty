@@ -84,11 +84,11 @@ export default function Contact() {
               <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
                 <div>
                   <label className="font-body text-[14px] text-czysty-muted block mb-1">Full Name *</label>
-                  <input name="name" value={form.name} onChange={onChange} required placeholder="Jane Doe" className={inputBase} />
+                  <input name="name" autoComplete="name" value={form.name} onChange={onChange} required placeholder="Jane Doe" className={inputBase} />
                 </div>
                 <div>
                   <label className="font-body text-[14px] text-czysty-muted block mb-1">Phone Number *</label>
-                  <input name="phone" value={form.phone} onChange={onChange} required placeholder="+234 000 000 0000" className={inputBase} />
+                  <input name="phone" type="tel" autoComplete="tel" value={form.phone} onChange={onChange} required placeholder="+234 000 000 0000" className={inputBase} />
                 </div>
               </div>
 
@@ -122,7 +122,7 @@ export default function Contact() {
               )}
               {status === 'error' && (
                 <p className="font-body text-red-600 text-[13px] text-center py-1">
-                  Something went wrong. Please call or WhatsApp us directly.
+                  Your message didn&apos;t send. Please call or WhatsApp us instead.
                 </p>
               )}
             </form>

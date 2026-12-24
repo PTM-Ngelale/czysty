@@ -11,11 +11,17 @@ const nextConfig: NextConfig = {
     remotePatterns: [],
   },
   async redirects() {
-    return ['space', 'service', 'supplies', 'schedule', 'extratasks'].map((step) => ({
+    const cleaning = ['space', 'service', 'supplies', 'schedule', 'extratasks'].map((step) => ({
       source: `/booking/${step}`,
       destination: CLEANING_QUOTE_URL,
       permanent: false,
     }))
+    // Steps that were folded into the plan step and the checkout.
+    return [
+      ...cleaning,
+      { source: '/booking/laundry/type', destination: '/booking/laundry', permanent: false },
+      { source: '/booking/summary', destination: '/booking/checkout', permanent: false },
+    ]
   },
 }
 

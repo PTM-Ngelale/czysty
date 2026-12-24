@@ -46,7 +46,7 @@ export default function Navbar() {
 
         {/* CTA */}
         <a
-          href="/booking"
+          href="/booking/laundry"
           className="max-md:hidden! czysty-btn-nav czysty-btn-primary rounded-full"
         >
           Start a plan
@@ -89,7 +89,7 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="/booking"
+            href="/booking/laundry"
             onClick={() => setMenuOpen(false)}
             className="czysty-btn czysty-btn-primary mt-2 text-center rounded-full"
           >

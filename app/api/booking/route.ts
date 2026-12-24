@@ -1,70 +1,64 @@
 import { NextResponse } from 'next/server'
 import { Resend } from 'resend'
-import { BOOKING_ADMIN_EMAILS } from '@/lib/email-templates'
+import { EMAIL_FOOTER_HTML, escapeHtml, getBookingAdminRecipients } from '@/lib/email-templates'
 
+// Receives the "Send Message" form on the home page.
 const resend = new Resend(process.env.RESEND_API_KEY)
+const FROM = 'Czysty Cleaners <bookings@czystycleaners.com>'
+
+const clean = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '')
 
 export async function POST(request: Request) {
-  const body = await request.json()
-  const { name, phone, email, address, service, date, notes } = body
+  const body = await request.json().catch(() => ({}))
+  const name = clean(body?.name, 100)
+  const phone = clean(body?.phone, 40)
+  const email = clean(body?.email, 200)
+  const message = clean(body?.message, 3000)
 
-  if (!name || !phone || !address || !service) {
-    return NextResponse.json({ error: 'Missing required fields.' }, { status: 400 })
+  if (!name || !phone || !message) {
+    return NextResponse.json({ error: 'Name, phone and message are required.' }, { status: 400 })
   }
+  const hasEmail = /^[^\s@,<>]+@[^\s@,<>]+\.[^\s@,<>]+$/.test(email)
+
+  const row = (label: string, value: string) =>
+    `<tr><td style="padding:8px;border:1px solid #ddd"><strong>${label}</strong></td><td style="padding:8px;border:1px solid #ddd;white-space:pre-wrap">${escapeHtml(value)}</td></tr>`
 
   try {
-    // Notify admin
-    await resend.emails.send({
-      from: 'Czysty Cleaners <bookings@czystycleaners.com>',
-      to: BOOKING_ADMIN_EMAILS,
-      subject: `New Pickup Request — ${name}`,
+    const admin = await resend.emails.send({
+      from: FROM,
+      to: getBookingAdminRecipients(),
+      ...(hasEmail ? { replyTo: email } : {}),
+      subject: `New website message — ${name.replace(/[\r\n]+/g, ' ')}`,
       html: `
-        <h2 style="color:#085d33">New Booking Request</h2>
+        <h2 style="color:#085d33">New website message</h2>
         <table style="border-collapse:collapse;width:100%">
-          <tr><td style="padding:8px;border:1px solid #ddd"><strong>Name</strong></td><td style="padding:8px;border:1px solid #ddd">${name}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #ddd"><strong>Phone</strong></td><td style="padding:8px;border:1px solid #ddd">${phone}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #ddd"><strong>Email</strong></td><td style="padding:8px;border:1px solid #ddd">${email || 'N/A'}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #ddd"><strong>Address</strong></td><td style="padding:8px;border:1px solid #ddd">${address}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #ddd"><strong>Service</strong></td><td style="padding:8px;border:1px solid #ddd">${service}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #ddd"><strong>Preferred Date</strong></td><td style="padding:8px;border:1px solid #ddd">${date || 'Not specified'}</td></tr>
-          <tr><td style="padding:8px;border:1px solid #ddd"><strong>Notes</strong></td><td style="padding:8px;border:1px solid #ddd">${notes || 'None'}</td></tr>
+          ${row('Name', name)}${row('Phone', phone)}${row('Email', email || 'Not given')}${row('Message', message)}
         </table>
       `,
     })
+    if (admin.error) throw admin.error
 
-    // Send confirmation to user (only if they provided an email)
-    if (email) {
-      await resend.emails.send({
-        from: 'Czysty Cleaners <bookings@czystycleaners.com>',
+    if (hasEmail) {
+      const reply = await resend.emails.send({
+        from: FROM,
         to: email,
-        subject: '✅ Booking Received — Czysty Cleaners',
+        subject: 'We got your message — Czysty Cleaners',
         html: `
           <div style="font-family:sans-serif;max-width:500px;margin:0 auto;color:#022811">
-            <h2 style="color:#085d33;margin-bottom:8px">We've got your request, ${name}!</h2>
-            <p style="color:#4f6b58;font-size:14px;line-height:1.6;margin-bottom:16px">
-              Thank you for booking with <strong>Czysty Cleaners</strong>. Here's a summary of what we received:
-            </p>
-            <table style="border-collapse:collapse;width:100%;margin-bottom:24px">
-              <tr><td style="padding:8px 0;border-bottom:1px solid #eee;color:#4f6b58;font-size:12px;text-transform:uppercase;letter-spacing:0.1em">Service</td><td style="padding:8px 0;border-bottom:1px solid #eee;font-weight:600">${service}</td></tr>
-              <tr><td style="padding:8px 0;border-bottom:1px solid #eee;color:#4f6b58;font-size:12px;text-transform:uppercase;letter-spacing:0.1em">Address</td><td style="padding:8px 0;border-bottom:1px solid #eee">${address}</td></tr>
-              <tr><td style="padding:8px 0;color:#4f6b58;font-size:12px;text-transform:uppercase;letter-spacing:0.1em">Preferred Date</td><td style="padding:8px 0">${date || 'Flexible'}</td></tr>
-            </table>
+            <h2 style="color:#085d33;margin-bottom:8px">Thanks for getting in touch</h2>
             <p style="color:#4f6b58;font-size:14px;line-height:1.6;margin-bottom:24px">
-              Our team will confirm your pickup within the hour during business hours (Mon – Sat, 8am – 6pm).
+              We've received your message and will get back to you. We're open Monday to Saturday, 8am to 6pm.
             </p>
-            <hr style="border:none;border-top:1px solid #eee;margin-bottom:24px" />
-            <p style="font-size:12px;color:#aaa">
-              Czysty Cleaners Int'l Ltd · Lagos<br/>
-              📞 +234 807 213 3343 · 📧 info.czysty@gmail.com
-            </p>
+            ${EMAIL_FOOTER_HTML}
           </div>
         `,
       })
+      if (reply.error) console.error('Message receipt email failed:', reply.error)
     }
 
     return NextResponse.json({ success: true })
   } catch (err) {
     console.error('Resend error:', err)
-    return NextResponse.json({ error: 'Failed to send booking email.' }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to send your message.' }, { status: 500 })
   }
 }

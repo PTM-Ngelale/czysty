@@ -80,7 +80,7 @@ export default function Pricing() {
               </ul>
 
               <a
-                href="/booking"
+                href={`/booking/laundry?plan=${plan.id}`}
                 className="czysty-btn czysty-btn-primary rounded-full text-center mt-6"
               >
                 Start the {plan.planName}
