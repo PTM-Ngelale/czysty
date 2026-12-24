@@ -47,7 +47,7 @@ export default function Navbar() {
         {/* CTA */}
         <a
           href="/booking"
-          className="hidden md:inline-flex czysty-btn-nav czysty-btn-primary rounded-full"
+          className="max-md:hidden! czysty-btn-nav czysty-btn-primary rounded-full"
         >
           Start a plan
         </a>

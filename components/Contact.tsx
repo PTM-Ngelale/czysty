@@ -106,7 +106,7 @@ export default function Contact() {
 
               <div className="pt-2">
                 <button type="submit" disabled={status === 'sending'} data-busy={status === 'sending' || undefined}
-                  className="morph-bar czysty-btn czysty-btn-primary w-full py-4 text-sm flex items-center justify-center gap-2">
+                  className="morph-bar czysty-btn czysty-btn-primary rounded-full w-full py-4 text-sm flex items-center justify-center gap-2">
                   <span ref={sendFill} className="morph-bar__fill" aria-hidden="true" />
                   <span className="morph-bar__label flex items-center gap-2"><span>Send Message</span><ArrowRight size={14} /></span>
                 </button>

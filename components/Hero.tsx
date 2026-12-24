@@ -13,8 +13,8 @@ export default function Hero() {
       {/* Text lines up with the 7xl container; the video runs to the edge of the screen. */}
       <div className="flex w-full flex-col justify-center px-6 py-12 lg:ml-auto lg:max-w-[640px] lg:px-10 lg:py-16">
         <h1
-          className="display-heading hero-a"
-          style={{ fontSize: "clamp(2.5rem, 5vw, 4.75rem)", lineHeight: 0.98 }}
+          className="display-heading hero-a text-[clamp(2rem,10vw,4.5rem)] lg:text-[clamp(2.75rem,4.5vw,4.1rem)]"
+          style={{ lineHeight: 0.98 }}
         >
           We do your laundry <span className="text-czysty-light">every month.</span>
         </h1>

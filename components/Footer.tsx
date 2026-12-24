@@ -169,7 +169,8 @@ export default function Footer() {
         <div className="border-t border-czysty-green/8 mt-10 sm:mt-12 pt-5 sm:pt-6 flex flex-col sm:flex-row items-center justify-between gap-5">
           {/* Copyright */}
           <p className="font-body text-czysty-muted text-[13px] text-center sm:text-left">
-            © {new Date().getFullYear()} Czysty Cleaners Int&apos;l Ltd. All
+            © {new Date().getFullYear()}{" "}
+            Czysty Cleaners Int&apos;l Ltd. All
             rights reserved.
           </p>
 

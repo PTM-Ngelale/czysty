@@ -42,7 +42,7 @@ export default function Pricing() {
         style={{ background: 'radial-gradient(circle, rgba(201, 237, 209,0.10) 0%, transparent 65%)' }}
       />
 
-      <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-14">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10">
         {/* Header */}
         <div className="reveal mb-10 lg:mb-14">
           <h2 className="display-heading" style={{ fontSize: 'clamp(1.6rem, 6vw, 4.5rem)' }}>
@@ -61,7 +61,7 @@ export default function Pricing() {
               <p className="font-display font-bold text-czysty-black uppercase text-[15px] mt-1">{plan.tagline}</p>
 
               <div className="rounded-2xl bg-czysty-green text-center py-4 my-6">
-                <p className="font-display font-extrabold text-white leading-none" style={{ fontSize: 'clamp(2rem, 5vw, 2.8rem)' }}>
+                <p className="font-body font-extrabold text-white leading-none" style={{ fontSize: 'clamp(2rem, 5vw, 2.8rem)' }}>
                   {formatNaira(plan.price)}
                 </p>
                 <p className="font-body text-white text-[15px] mt-1.5">per month</p>
@@ -113,7 +113,7 @@ export default function Pricing() {
               {dryClean.map((row) => (
                 <div key={row.item} className="flex items-center justify-between py-3">
                   <span className="font-body text-czysty-black text-[16px]">{row.item}</span>
-                  <span className="font-display font-bold text-czysty-green text-lg ml-4">{row.price}</span>
+                  <span className="font-body font-bold text-czysty-green text-lg ml-4">{row.price}</span>
                 </div>
               ))}
             </div>
