@@ -41,9 +41,7 @@ a, button { cursor: pointer; }
   padding: 0.875rem 2rem;
   font-family: var(--font-display), "Syne", sans-serif;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 0.8125rem;
+  font-size: 1rem;
   transition: all 0.25s;
   cursor: pointer;
   border: none;
@@ -54,12 +52,10 @@ a, button { cursor: pointer; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.25rem 0.5rem;
+  padding: 0.75rem 1.25rem;
   font-family: var(--font-display), "Syne", sans-serif;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-size: 0.7rem;
+  font-size: 0.9375rem;
   transition: all 0.25s;
   cursor: pointer;
   border: none;
@@ -72,6 +68,15 @@ a, button { cursor: pointer; }
 }
 .czysty-btn-primary:hover {
   background: #0e7a43;
+}
+
+/* Main button on dark green */
+.czysty-btn-light {
+  background: #c9edd1;
+  color: #022811 !important;
+}
+.czysty-btn-light:hover {
+  background: #fff;
 }
 
 .czysty-btn-outline {
