@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useReducer } from 'react';
+import React, { createContext, useContext, useEffect, useReducer, useState } from 'react';
 import {
   calcBasePrice,
   calcExtraTaskPrice,
@@ -118,6 +118,7 @@ type Action =
   | { type: 'SET_FULL_PICTURE'; fullPicture: BookingFullPicture }
   | { type: 'SET_CONTACT'; contact: BookingContact }
   | { type: 'SET_CHECKOUT'; checkout: BookingCheckout }
+  | { type: 'RESTORE'; booking: Booking }
   | { type: 'RESET' };
 
 function bookingReducer(state: Booking, action: Action): Booking {
@@ -132,6 +133,7 @@ function bookingReducer(state: Booking, action: Action): Booking {
     case 'SET_FULL_PICTURE': return { ...state, fullPicture: action.fullPicture };
     case 'SET_CONTACT':      return { ...state, contact: action.contact };
     case 'SET_CHECKOUT':     return { ...state, checkout: action.checkout };
+    case 'RESTORE':          return action.booking;
     case 'RESET':            return defaultBooking;
     default:                 return state;
   }
@@ -181,18 +183,52 @@ export function calcTotals(booking: Booking): BookingTotals {
 type BookingContextType = {
   booking: Booking;
   totals: BookingTotals;
+  /** False until the saved booking (if any) has been read back. */
+  ready: boolean;
   dispatch: React.Dispatch<Action>;
 };
+
+// Kept for this tab only, so a refresh doesn't lose the booking and closing the tab clears it.
+const STORAGE_KEY = 'czysty-booking';
+
+function readSavedBooking(): Booking | null {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null');
+    if (!saved || typeof saved !== 'object') return null;
+    const booking: Booking = { ...defaultBooking, ...saved };
+    if (!LAUNDRY_OPTIONS.some(o => o.id === booking.laundryType)) booking.laundryType = null;
+    return booking;
+  } catch {
+    return null;
+  }
+}
+
+export function clearSavedBooking() {
+  try { sessionStorage.removeItem(STORAGE_KEY); } catch {}
+}
 
 const BookingContext = createContext<BookingContextType | null>(null);
 
 export function BookingProvider({ children }: { children: React.ReactNode }) {
   const [booking, dispatch] = useReducer(bookingReducer, defaultBooking);
 
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const saved = readSavedBooking();
+    if (saved) dispatch({ type: 'RESTORE', booking: saved });
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(booking)); } catch {}
+  }, [ready, booking]);
+
   const totals = calcTotals(booking);
 
   return (
-    <BookingContext.Provider value={{ booking, totals, dispatch }}>
+    <BookingContext.Provider value={{ booking, totals, ready, dispatch }}>
       {children}
     </BookingContext.Provider>
   );

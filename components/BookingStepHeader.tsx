@@ -14,17 +14,17 @@ export function StepHeader({
   title,
   subtitle,
 }: {
-  step: number;
-  total: number;
+  step?: number;
+  total?: number;
   title: string;
   subtitle?: string;
 }) {
   return (
     <div className="mb-7">
-      <StepBadge step={step} total={total} />
-      <h2 className="step-heading">{title}</h2>
+      {step && total && <StepBadge step={step} total={total} />}
+      <h1 className="step-heading">{title}</h1>
       {subtitle && (
-        <p className="font-body text-czysty-muted text-sm mt-2 leading-relaxed">{subtitle}</p>
+        <p className="font-body text-czysty-black/80 text-base mt-2 leading-relaxed">{subtitle}</p>
       )}
     </div>
   );
@@ -41,6 +41,8 @@ export function RadioCard({
 }) {
   return (
     <button
+      type="button"
+      aria-pressed={active}
       onClick={onClick}
       className="w-full text-left rounded-2xl border-2 px-5 py-4 flex items-center justify-between gap-4 transition-all duration-200 active:scale-[0.99]"
       style={{
@@ -96,15 +98,21 @@ export function CheckCard({
   );
 }
 
+/** Shared look for text fields. 16px text, so iPhones don't zoom in on focus. */
+export const FIELD_CLASS =
+  'w-full rounded-xl border-2 border-[#cfe0d4] focus:border-czysty-green aria-invalid:border-red-700 outline-none px-4 py-3 font-body text-base text-czysty-black placeholder:text-czysty-muted/70 bg-white transition-colors';
+
 export function FieldLabel({
   children,
   required,
+  htmlFor,
 }: {
   children: React.ReactNode;
   required?: boolean;
+  htmlFor?: string;
 }) {
   return (
-    <label className="font-body text-czysty-black text-[13px] font-medium block mb-1.5">
+    <label htmlFor={htmlFor} className="font-body text-czysty-black text-[15px] font-medium block mb-1.5">
       {children}{required && <span className="text-red-600 ml-0.5">*</span>}
     </label>
   );

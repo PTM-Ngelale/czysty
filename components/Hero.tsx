@@ -24,7 +24,7 @@ export default function Hero() {
         </p>
         <div className="flex flex-col sm:flex-row gap-3 hero-c">
           <MagneticLink
-            href="/booking"
+            href="/booking/laundry"
             className="czysty-btn czysty-btn-light rounded-full whitespace-nowrap text-center"
           >
             Start a laundry plan

@@ -60,7 +60,7 @@ export default async function JoinPage({
       </div>
 
       <p className="font-body text-czysty-muted/40 text-[11px] mt-8 text-center">
-        Czysty Cleaners Int&apos;l Ltd · Lagos
+        Czysty Cleaners Int&apos;l Ltd, Port Harcourt
       </p>
     </main>
   );

@@ -1,123 +1,103 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { useBooking } from '@/lib/booking-store';
-import { useFooter } from '@/lib/footer-context';
-import { PH_LOCATIONS } from '@/lib/booking-catalog';
-import { StepHeader, FieldLabel, RadioCard } from '@/components/BookingStepHeader';
 import { ChevronDown } from 'lucide-react';
+import { useBooking, type BookingAddress } from '@/lib/booking-store';
+import { useFooter } from '@/lib/footer-context';
+import { ACCESS_LABELS, PH_LOCATIONS } from '@/lib/booking-catalog';
+import { StepHeader, FieldLabel, RadioCard, FIELD_CLASS } from '@/components/BookingStepHeader';
 
-const ACCESS_OPTIONS = [
-  { value: 'none' as const,        label: 'No — open access' },
-  { value: 'access_code' as const, label: "Yes, I'll provide an access code" },
-  { value: 'call_gate' as const,   label: "Yes, I'll need to call the gate" },
-];
+const ACCESS_OPTIONS = Object.entries(ACCESS_LABELS) as [BookingAddress['accessPermission'], string][];
 
 export default function AddressPage() {
   const router = useRouter();
   const { booking, dispatch } = useBooking();
   const { setOverride } = useFooter();
 
-  const isLaundry = booking.bookingType === 'gift';
+  const [full, setFull] = useState(booking.address?.full ?? '');
+  const [landmark, setLandmark] = useState(booking.address?.landmark ?? '');
+  const [access, setAccess] = useState(booking.address?.accessPermission ?? 'none');
+  const [area, setArea] = useState(booking.address?.area ?? '');
+  const [showErrors, setShowErrors] = useState(false);
+  const fullRef = useRef<HTMLTextAreaElement>(null);
+  const areaRef = useRef<HTMLSelectElement>(null);
 
-  const [full,          setFull]      = useState(booking.address?.full ?? '');
-  const [landmark,      setLandmark]  = useState(booking.address?.landmark ?? '');
-  const [access,        setAccess]    = useState<'access_code' | 'call_gate' | 'none'>(
-    booking.address?.accessPermission ?? 'none',
-  );
-  const [area,          setArea]      = useState(booking.address?.area ?? '');
-
-  const isValid = full.trim().length > 5;
+  const fullOk = full.trim().length > 5;
+  const areaOk = area !== '';
 
   useEffect(() => {
-    if (!isLaundry && !booking.space) { router.replace('/booking/space'); return; }
     setOverride({
-      nextDisabled: !isValid,
       onNext: () => {
+        if (!fullOk || !areaOk) {
+          setShowErrors(true);
+          (fullOk ? areaRef : fullRef).current?.focus();
+          return;
+        }
         dispatch({
           type: 'SET_ADDRESS',
-          address: {
-            full: full.trim(),
-            landmark: landmark.trim(),
-            accessPermission: access,
-            transportFee: 0,
-            area: area || 'Port Harcourt',
-          },
+          address: { full: full.trim(), landmark: landmark.trim(), accessPermission: access, transportFee: 0, area },
         });
-        router.push(isLaundry ? '/booking/contact' : '/booking/schedule');
+        router.push('/booking/contact');
       },
-      onBack: () => router.push(isLaundry ? '/booking/laundry/type' : '/booking/supplies'),
+      onBack: () => router.push('/booking/laundry'),
     });
-  }, [isValid, full, landmark, access, area, isLaundry, booking.bookingType, booking.space, dispatch, router, setOverride]);
+  }, [fullOk, areaOk, full, landmark, access, area, dispatch, router, setOverride]);
+
+  const fullError = showErrors && !fullOk;
+  const areaError = showErrors && !areaOk;
 
   return (
     <div className="max-w-2xl mx-auto px-5 py-8">
-      <StepHeader
-        step={4} total={9}
-        title="Tell us where you need us"
-        subtitle="We'll pick up and deliver back to this address."
-      />
+      <StepHeader title="Your address" subtitle="We use it for pick ups and deliveries. Deliveries go out on Wednesdays and Saturdays." />
 
-      {/* Address */}
       <div className="mb-5">
-        <FieldLabel required>Pickup address</FieldLabel>
+        <FieldLabel htmlFor="address" required>House number and street</FieldLabel>
         <textarea
-          value={full}
-          onChange={e => setFull(e.target.value)}
-          placeholder="e.g. 14 Rumuola Road, GRA Phase 2, Port Harcourt"
-          rows={3}
-          className="w-full rounded-xl border-2 border-[#e9ecef] focus:border-czysty-green outline-none px-4 py-3 font-body text-sm text-czysty-black placeholder:text-czysty-muted/40 resize-none transition-colors bg-white"
+          id="address" ref={fullRef} rows={2} autoComplete="street-address"
+          value={full} onChange={e => setFull(e.target.value)}
+          placeholder="14 Rumuola Road"
+          aria-invalid={fullError} aria-describedby={fullError ? 'address-error' : undefined}
+          className={`${FIELD_CLASS} resize-none`}
         />
+        {fullError && <p id="address-error" className="text-red-700 text-sm mt-1 font-body">Enter your house number and street</p>}
       </div>
 
-      {/* Landmark */}
-      <div className="mb-6">
-        <FieldLabel>Nearby landmark</FieldLabel>
-        <input
-          type="text"
-          value={landmark}
-          onChange={e => setLandmark(e.target.value)}
-          placeholder="e.g. Beside Access Bank, opposite Shoprite"
-          className="w-full rounded-xl border-2 border-[#e9ecef] focus:border-czysty-green outline-none px-4 py-3 font-body text-sm text-czysty-black placeholder:text-czysty-muted/40 transition-colors bg-white"
-        />
-      </div>
-
-      {/* Area */}
-      <div className="mb-6">
-        <FieldLabel>Area</FieldLabel>
-        <p className="font-body text-czysty-muted/70 text-[12px] mb-2">
-          Pickup and delivery is free across all Port Harcourt locations.
-        </p>
+      <div className="mb-5">
+        <FieldLabel htmlFor="area" required>Area</FieldLabel>
         <div className="relative">
           <select
-            value={area}
-            onChange={e => setArea(e.target.value)}
-            className="w-full appearance-none rounded-xl border-2 border-[#e9ecef] focus:border-czysty-green outline-none px-4 py-3 font-body text-sm text-czysty-black bg-white pr-10"
+            id="area" ref={areaRef} value={area} onChange={e => setArea(e.target.value)}
+            aria-invalid={areaError} aria-describedby={areaError ? 'area-error' : undefined}
+            className={`${FIELD_CLASS} appearance-none pr-10`}
           >
             <option value="">Select your area</option>
-            {PH_LOCATIONS.map(loc => (
-              <option key={loc} value={loc}>{loc}</option>
-            ))}
-            <option value="Other">Other area in Port Harcourt</option>
+            {PH_LOCATIONS.map(loc => <option key={loc} value={loc}>{loc}</option>)}
+            <option value="Other area in Port Harcourt">Other area in Port Harcourt</option>
           </select>
-          <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" size={15} stroke="#4f6b58" strokeWidth={2.5} />
+          <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-czysty-muted" size={18} aria-hidden="true" />
         </div>
+        {areaError && <p id="area-error" className="text-red-700 text-sm mt-1 font-body">Choose your area</p>}
       </div>
 
-      {/* Access permission */}
-      <div>
-        <FieldLabel>Gate / access permission</FieldLabel>
-        <div className="flex flex-col gap-2 mt-1.5">
-          {ACCESS_OPTIONS.map(opt => (
-            <RadioCard key={opt.value} active={access === opt.value} onClick={() => setAccess(opt.value)}>
-              <span className="font-body text-sm" style={{ color: access === opt.value ? '#f4fbf5' : '#022811' }}>
-                {opt.label}
-              </span>
+      <div className="mb-6">
+        <FieldLabel htmlFor="landmark">Nearby landmark (optional)</FieldLabel>
+        <input
+          id="landmark" type="text" value={landmark} onChange={e => setLandmark(e.target.value)}
+          placeholder="Beside Access Bank" className={FIELD_CLASS}
+        />
+      </div>
+
+      <fieldset>
+        <legend className="font-body text-czysty-black text-[15px] font-medium mb-2">Is there a gate?</legend>
+        <div className="flex flex-col gap-2">
+          {ACCESS_OPTIONS.map(([value, label]) => (
+            <RadioCard key={value} active={access === value} onClick={() => setAccess(value)}>
+              <span className="font-body text-base" style={{ color: access === value ? '#f4fbf5' : '#022811' }}>{label}</span>
             </RadioCard>
           ))}
         </div>
-      </div>
+      </fieldset>
     </div>
   );
 }

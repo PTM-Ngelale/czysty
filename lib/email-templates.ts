@@ -1,5 +1,22 @@
 export const BOOKING_ADMIN_EMAILS = ['info@czystycleaners.com', 'chairman@czystycleaners.com', 'admin@czystycleaners.com']
 
+export const EMAIL_FOOTER_HTML = `
+  <hr style="border:none;border-top:1px solid #eee;margin-top:24px;margin-bottom:24px" />
+  <p style="font-size:12px;color:#6b7280">
+    Czysty Cleaners Int'l Ltd, Port Harcourt<br/>
+    0807 213 3343 · info.czysty@gmail.com
+  </p>
+`
+
+/** Everything a customer types must go through this before it is put in an email. */
+export function escapeHtml(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
 export function getBookingAdminRecipients(): string[] {
   const configured = process.env.NOTIFICATION_EMAIL
     ?.split(',')
@@ -20,6 +37,7 @@ export type BookingMetaFields = {
   space?: string
   address?: string
   landmark?: string
+  access?: string
   date?: string
   arrivalWindow?: string
   frequency?: string
@@ -38,6 +56,7 @@ const FIELD_LABELS: [keyof BookingMetaFields, string][] = [
   ['space', 'Space'],
   ['address', 'Address'],
   ['landmark', 'Landmark'],
+  ['access', 'Gate'],
   ['date', 'Date'],
   ['arrivalWindow', 'Arrival window'],
   ['frequency', 'Frequency'],
@@ -66,7 +85,7 @@ export function renderBookingDetailsHtml(meta: BookingMetaFields): string {
       ${rows
         .map(
           ([key, label]) =>
-            `<tr><td style="padding:8px;border:1px solid #ddd"><strong>${label}</strong></td><td style="padding:8px;border:1px solid #ddd">${meta[key]}</td></tr>`,
+            `<tr><td style="padding:8px;border:1px solid #ddd"><strong>${label}</strong></td><td style="padding:8px;border:1px solid #ddd">${escapeHtml(meta[key])}</td></tr>`,
         )
         .join('')}
     </table>
