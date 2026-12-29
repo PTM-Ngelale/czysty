@@ -91,7 +91,7 @@ export const LAUNDRY_OPTIONS = [
     name: "Wash Only",
     planName: "Basic Plan",
     tagline: "Wash & Fold",
-    price: 10000,
+    price: 100, // TEMPORARY for payment testing. Real price: 10000
     itemsPerMonth: 40,
     maxPerBatch: 25,
     features: [
