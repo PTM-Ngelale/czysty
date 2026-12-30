@@ -2,7 +2,8 @@
 
 import { Shirt, ShoppingBasket, Truck, Store, FileText, Clock, BedDouble, CalendarDays, ShieldCheck, Check } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { LAUNDRY_OPTIONS, CLEANING_QUOTE_WHATSAPP_URL, formatNaira } from '@/lib/booking-catalog'
+import type { LaundryPlan } from '@/lib/commerce'
+import { CLEANING_QUOTE_WHATSAPP_URL, formatNaira } from '@/lib/booking-catalog'
 
 const FEATURE_ICONS: LucideIcon[] = [Shirt, ShoppingBasket, Truck, Store]
 
@@ -33,7 +34,7 @@ const dryClean = [
   { item: 'Senator',         price: '₦3,500' },
 ]
 
-export default function Pricing() {
+export default function Pricing({ plans }: { plans: LaundryPlan[] }) {
   return (
     <section id="pricing" className="relative bg-czysty-grey overflow-hidden py-16 lg:py-32">
       {/* Soft decorative glow, as on the flyer */}
@@ -52,13 +53,13 @@ export default function Pricing() {
         </div>
 
         {/* Plans */}
-        <div className="reveal grid md:grid-cols-2 gap-4 sm:gap-6 mb-6">
-          {LAUNDRY_OPTIONS.map((plan) => (
+        <div className={`reveal grid md:grid-cols-2 gap-4 sm:gap-6 mb-6 ${plans.length % 3 === 0 ? 'lg:grid-cols-3' : ''}`}>
+          {plans.map((plan) => (
             <div key={plan.id} className="bg-white rounded-3xl p-6 sm:p-8 flex flex-col">
               <p className="font-display font-extrabold text-czysty-black uppercase leading-none" style={{ fontSize: 'clamp(1.5rem, 3vw, 2.1rem)' }}>
                 {plan.planName}
               </p>
-              <p className="font-display font-bold text-czysty-black uppercase text-[15px] mt-1">{plan.tagline}</p>
+              {plan.tagline && <p className="font-display font-bold text-czysty-black uppercase text-[15px] mt-1">{plan.tagline}</p>}
 
               <div className="rounded-2xl bg-czysty-green text-center py-4 my-6">
                 <p className="font-body font-extrabold text-white leading-none" style={{ fontSize: 'clamp(2rem, 5vw, 2.8rem)' }}>

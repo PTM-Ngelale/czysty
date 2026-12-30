@@ -7,11 +7,13 @@ import { useBooking } from '@/lib/booking-store';
 import { useFooter } from '@/lib/footer-context';
 import { useGlidePill } from '@/components/motion/useGlidePill';
 import { StepHeader } from '@/components/BookingStepHeader';
-import { LAUNDRY_OPTIONS, LAUNDRY_TERMS, formatNaira } from '@/lib/booking-catalog';
+import { usePlans } from '@/lib/plans-context';
+import { LAUNDRY_TERMS, formatNaira } from '@/lib/booking-catalog';
 
 export default function LaundryPage() {
   const router = useRouter();
   const { booking, dispatch } = useBooking();
+  const { plans } = usePlans();
   const { setOverride } = useFooter();
   const [selected, setSelected] = useState<string | null>(booking.laundryType);
   const { box, pill } = useGlidePill<HTMLDivElement>(selected);
@@ -19,8 +21,8 @@ export default function LaundryPage() {
   // The home page's plan buttons link here with ?plan=
   useEffect(() => {
     const plan = new URLSearchParams(window.location.search).get('plan');
-    if (LAUNDRY_OPTIONS.some(o => o.id === plan)) setSelected(plan);
-  }, []);
+    if (plans.some(o => o.id === plan)) setSelected(plan);
+  }, [plans]);
 
   useEffect(() => {
     setOverride({
@@ -37,11 +39,11 @@ export default function LaundryPage() {
 
   return (
     <div className="max-w-2xl mx-auto px-5 py-8">
-      <StepHeader title="Pick your laundry plan" subtitle="Both are paid monthly. Please read the terms below the plans before you continue." />
+      <StepHeader title="Pick your laundry plan" subtitle="Plans are paid monthly. Please read the terms below the plans before you continue." />
 
       <div ref={box} className="glide glide-cards flex flex-col gap-3 mb-8">
         <span ref={pill} className="glide-pill" aria-hidden="true" />
-        {LAUNDRY_OPTIONS.map(plan => {
+        {plans.map(plan => {
           const active = selected === plan.id;
           return (
             <button

@@ -191,33 +191,31 @@ type BookingContextType = {
 // Kept for this tab only, so a refresh doesn't lose the booking and closing the tab clears it.
 const STORAGE_KEY = 'czysty-booking';
 
-function readSavedBooking(): Booking | null {
+function readSavedBooking(planIds: string[]): Booking | null {
   try {
     const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null');
     if (!saved || typeof saved !== 'object') return null;
     const booking: Booking = { ...defaultBooking, ...saved };
-    if (!LAUNDRY_OPTIONS.some(o => o.id === booking.laundryType)) booking.laundryType = null;
+    if (!booking.laundryType || !planIds.includes(booking.laundryType)) booking.laundryType = null;
     return booking;
   } catch {
     return null;
   }
 }
 
-export function clearSavedBooking() {
-  try { sessionStorage.removeItem(STORAGE_KEY); } catch {}
-}
-
 const BookingContext = createContext<BookingContextType | null>(null);
 
-export function BookingProvider({ children }: { children: React.ReactNode }) {
+export function BookingProvider({ planIds, children }: { planIds: string[]; children: React.ReactNode }) {
   const [booking, dispatch] = useReducer(bookingReducer, defaultBooking);
 
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const saved = readSavedBooking();
+    const saved = readSavedBooking(planIds);
     if (saved) dispatch({ type: 'RESTORE', booking: saved });
     setReady(true);
+    // Only on arrival: the plans don't change while the page is open.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
