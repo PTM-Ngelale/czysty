@@ -1,10 +1,8 @@
 import { MapPin } from "lucide-react";
 import { MagneticLink } from "@/components/motion/MagneticLink";
-import { CLEANING_QUOTE_WHATSAPP_URL, LAUNDRY_OPTIONS, formatNaira } from "@/lib/booking-catalog";
+import { CLEANING_QUOTE_WHATSAPP_URL, formatNaira } from "@/lib/booking-catalog";
 
-const fromPrice = formatNaira(Math.min(...LAUNDRY_OPTIONS.map((plan) => plan.price)));
-
-export default function Hero() {
+export default function Hero({ fromPrice }: { fromPrice: number }) {
   return (
     <section
       id="home"
@@ -19,7 +17,7 @@ export default function Hero() {
           We do your laundry <span className="text-czysty-light">every month.</span>
         </h1>
         <p className="font-body text-czysty-cream/90 text-[17px] leading-relaxed mt-6 mb-8 max-w-[440px] hero-b">
-          Plans from <strong className="text-white">{fromPrice} a month</strong>. Drop off your
+          Plans from <strong className="text-white">{formatNaira(fromPrice)} a month</strong>. Drop off your
           clothes and get them back clean and folded in 6 to 7 days.
         </p>
         <div className="flex flex-col sm:flex-row gap-3 hero-c">

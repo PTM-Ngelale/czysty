@@ -5,7 +5,9 @@ import { useRouter } from 'next/navigation';
 import { useBooking, type BookingType } from '@/lib/booking-store';
 import { Sparkles, WashingMachine, ArrowRight } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { CLEANING_QUOTE_WHATSAPP_URL } from '@/lib/booking-catalog';
+import { cheapestPrice } from '@/lib/commerce';
+import { usePlans } from '@/lib/plans-context';
+import { CLEANING_QUOTE_WHATSAPP_URL, formatNaira } from '@/lib/booking-catalog';
 
 // Cleaning is quoted on WhatsApp now — that card opens a chat instead of the booking flow.
 const CARDS: { type: BookingType; Icon: LucideIcon; title: string; sub: string; route: string; external?: boolean }[] = [
@@ -13,7 +15,7 @@ const CARDS: { type: BookingType; Icon: LucideIcon; title: string; sub: string; 
     type:  'gift',
     Icon:  WashingMachine,
     title: 'Laundry',
-    sub:   'Monthly plans from ₦10,000.',
+    sub:   '', // filled in with the cheapest plan
     route: '/booking/laundry',
   },
   {
@@ -29,6 +31,7 @@ const CARDS: { type: BookingType; Icon: LucideIcon; title: string; sub: string; 
 export default function BookingIntroPage() {
   const router = useRouter();
   const { dispatch } = useBooking();
+  const { plans } = usePlans();
 
   // Reset state every time the user lands on the intro page
   useEffect(() => {
@@ -69,7 +72,7 @@ export default function BookingIntroPage() {
                 {card.title}
               </p>
               <p className="font-body text-czysty-black/80 text-[15px] leading-snug mb-4">
-                {card.sub}
+                {card.sub || `Monthly plans from ${formatNaira(cheapestPrice(plans))}.`}
               </p>
               <div
                 className="w-8 h-8 rounded-full flex items-center justify-center group-hover:bg-czysty-green transition-colors duration-200"

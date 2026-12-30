@@ -8,7 +8,7 @@ const FROM = 'Czysty Cleaners <bookings@czystycleaners.com>'
 
 export type PaidBooking = {
   /** Which route is reporting the payment. It is printed in the email, so the two emails differ (see below). */
-  source: 'checkout' | 'webhook'
+  source: 'checkout' | 'webhook' | 'commerce'
   txRef: string
   amount: number
   paymentType?: string
@@ -20,15 +20,18 @@ export type PaidBooking = {
 }
 
 /**
- * Tells staff and the customer about a payment Flutterwave has verified.
+ * Tells staff and the customer about a payment that has been verified.
  * Returns false when the amount is less than the plan costs: staff are told, the customer isn't confirmed.
  *
- * The checkout page and the webhook both report every payment. They share an idempotency key but send
- * different text, so Resend refuses the second one, which tells us the first already did the work.
+ * A payment can be reported more than once (a refresh, or the page and the webhook). Reports share an
+ * idempotency key but each email has a random comment in it, so Resend refuses every one after the
+ * first, which tells us the work is already done.
  */
 export async function notifyPaidBooking(p: PaidBooking): Promise<boolean> {
   const meta = pickBookingMetaFields(p.details)
-  const expected = planTotal(typeof p.details.planId === 'string' ? p.details.planId : undefined, meta.months)
+  // Commerce sets the price and checks the payment itself. Flutterwave payments are checked here.
+  const viaCommerce = p.source === 'commerce'
+  const expected = viaCommerce ? p.amount : planTotal(typeof p.details.planId === 'string' ? p.details.planId : undefined, meta.months)
   const underpaid = expected !== null && p.amount < expected
   const naira = `₦${p.amount.toLocaleString('en-NG')}`
 
@@ -57,7 +60,8 @@ export async function notifyPaidBooking(p: PaidBooking): Promise<boolean> {
         ${p.paymentType ? row('Payment type', p.paymentType) : ''}
       </table>
       ${renderBookingDetailsHtml(meta)}
-      <p style="color:#4f6b58;font-size:12px">Confirmed via Flutterwave (${p.source}).</p>
+      <p style="color:#4f6b58;font-size:12px">Confirmed via ${viaCommerce ? 'NanoTek Commerce' : `Flutterwave (${p.source})`}.</p>
+      <!-- ${crypto.randomUUID()} -->
     `,
   }, { idempotencyKey: `${p.txRef}-admin` })
 
